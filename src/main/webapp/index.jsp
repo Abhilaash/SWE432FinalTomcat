@@ -12,6 +12,7 @@
     var servletURL5 = window.location.origin + "/attributeServlet";
     var servletURL6 = window.location.origin + "/echo";
     var servletURL7 = window.location.origin + "/xmlData";
+    var finalExam = window.location.origin + "/final";
   </script>
 <title>First JSP</title>
 </head>
@@ -26,6 +27,7 @@
 <button onclick="window.location.assign(servletURL5);"> Try the attribute servlet </button>
 <button onclick="window.location.assign(servletURL6);"> Try the echo page </button>
 <button onclick="window.location.assign(servletURL7);"> Try the XML File Persistence Page </button>
+<button onclick="window.location.assign(finalExam);"> Try the XML File Persistence Page </button>
 
 </body>
 </html>
