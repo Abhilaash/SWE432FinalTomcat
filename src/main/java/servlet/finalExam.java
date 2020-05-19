@@ -108,7 +108,7 @@ public class finalExam extends HttpServlet {
                 out.println("   <th>" + allValues[x] + "</th>");
             }
             out.println("  </tr>");
-            printTruthTable(out, allValues.length / 2 + 1, 0, truthValues);
+            printTruthTable(out, allValues.length / 2 + 1, 0, truthValues, allValues);
             out.println("</table>");
             PrintHead(out);
             PrintResponseBody(out, RESOURCE_FILE);
@@ -270,18 +270,27 @@ public class finalExam extends HttpServlet {
         out.println("</html>");
     }
 
-    private void printTruthTable(PrintWriter out, Integer N, Integer index, Integer truthVals[]) {
+    private void printTruthTable(PrintWriter out, Integer N, Integer index, Integer truthVals[], String allValues[]) {
         int i = 0;
         if (index == N) {
             out.println("<tr>");
             for (i = 0; i < N; i++) {
                 out.println("<td> " + truthVals[i] + "</td>");
+                allValues[i * 2] = "" + truthVals[1];
+                ScriptEngineManager sem = new ScriptEngineManager();
+                ScriptEngine se = sem.getEngineByName("JavaScript");
+                try {
+                    System.out.println(se.eval(allValues.toString()));
+                } catch (ScriptException e) {
+                    e.printStackTrace();
+                }
+
             }
             out.println("</tr>");
         } else {
             for (i = 0; i < 2; i++) {
                 truthVals[index] = i;
-                printTruthTable(out, N, index + 1, truthVals);
+                printTruthTable(out, N, index + 1, truthVals, allValues);
             }
         }
     }
