@@ -164,7 +164,7 @@ public class finalExam extends HttpServlet{
      out.println("  <tr>");
      out.println("   <td>Operation:</td>");
      out.println("   <td><input type=\"text\"  name=\""+Data.OPER.name()
-      +"\" oninput=\"this.value=this.value.replace(/[^0-9]/g,'');\" value=\""
+      +"\" oninput=\"this.value=this.value.replace(/[^&|\|]/g,'');\" value=\""
       +oper+"\" size=3 required></td>");
      out.println("  </tr>");
 
@@ -239,16 +239,16 @@ public class finalExam extends HttpServlet{
      out.println("</html>");
   }
 
-  private void printTruthTable(int N, int index, int array truthVals) {
-   if (index == N) {
-      for (i=0; i<N; i++)
-         out.println(truthVals[i] + " ");
-      out.println(newline);
-   } else {
-      for (i=0; i<2; i++) {
-         truthVals[index] = i;
-         printTruthTable(N, index + 1, truthVals);
-      }
-   }
- }
+ //  private void printTruthTable(int N, int index, int array truthVals) {
+ //   if (index == N) {
+ //      for (i=0; i<N; i++)
+ //         out.println(truthVals[i] + " ");
+ //      out.println(newline);
+ //   } else {
+ //      for (i=0; i<2; i++) {
+ //         truthVals[index] = i;
+ //         printTruthTable(N, index + 1, truthVals);
+ //      }
+ //   }
+ // }
 }
