@@ -61,23 +61,24 @@ public class finalExam extends HttpServlet{
      }else if (q == null){
        error += "<li>Q is required.<li>";
        q = "";
-          try{
-            if(!(p.toLowerCase() == "true" || p.toLowerCase() == "false")){
-                error+= "<li>P must be either true or false.</li>";
-                p = "";
-            } else if(!(q.toLowerCase() == "true" || q.toLowerCase() != "false")){
-
-                  error+= "<li>Q must be either true or false.</li>";
-                  q = "";
-              }
-              pBool = Boolean.parseBoolean(p);
-              qBool = Boolean.parseBoolean(q);
-          }catch (Exception e) {
-            error+= "<li>p and q must be either true or false.</li>";
-            p = "";
-            q = "";
-          }
      }
+     
+      try{
+        if(!(p.toLowerCase() == "true" || p.toLowerCase() == "false")){
+            error+= "<li>P must be either true or false.</li>";
+            p = "";
+        } else if(!(q.toLowerCase() == "true" || q.toLowerCase() != "false")){
+
+              error+= "<li>Q must be either true or false.</li>";
+              q = "";
+          }
+          pBool = Boolean.parseBoolean(p);
+          qBool = Boolean.parseBoolean(q);
+      }catch (Exception e) {
+        error+= "<li>p and q must be either true or false.</li>";
+        p = "";
+        q = "";
+      }
 
      //added in for exercise
      if(oper == null){
