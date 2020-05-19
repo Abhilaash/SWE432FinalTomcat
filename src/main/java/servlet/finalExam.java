@@ -161,19 +161,19 @@ public class finalExam extends HttpServlet{
      out.println("  <tr>");
      out.println("   <td>P:</td>");
      out.println("   <td><input type=\"text\" name=\""+Data.P.name()
-      +"\" value=\""+name+"\" size=30 required></td>");
+      +"\" value=\""+p+"\" size=30 required></td>");
      out.println("  </tr>");
      out.println("  <tr>");
      out.println("   <td>Operation:</td>");
      out.println("   <td><input type=\"text\"  name=\""+Data.OPER.name()
       +"\" oninput=\"this.value=this.value.replace(/[^0-9]/g,'');\" value=\""
-      +age+"\" size=3 required></td>");
+      +oper+"\" size=3 required></td>");
      out.println("  </tr>");
 
      out.println("  <tr>"); //added in for exercise
      out.println("   <td>Q:</td>");
      out.println("   <td><input type=\"text\" name=\""+Data.Q.name()
-      +"\" value=\""+sex+"\" size=30 required></td>");
+      +"\" value=\""+q+"\" size=30 required></td>");
      out.println("  </tr>"); //~~~~~
 
      out.println(" </table>");
