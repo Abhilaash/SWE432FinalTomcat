@@ -61,8 +61,8 @@ public class finalExam extends HttpServlet{
        error += "<li>Q is required.<li>";
        q = "";
           try{
-            boolean pBool = new boolean(p);
-            boolean qBool = new boolean(q);
+            boolean pBool = Boolean.parseBoolean(p);
+            boolean qBool = Boolean.parseBoolean(q);
             if(pBool != "true" && pBool != "false"){
                 error+= "<li>P must be either true or false.</li>";
                 p = "";
