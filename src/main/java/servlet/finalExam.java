@@ -53,10 +53,6 @@ public class finalExam extends HttpServlet{
      String q = request.getParameter(Data.Q.name()); //added for exercise
 
      String error = "";
-     if(name == null){
-       error= "<li>Name is required</li>";
-       name = "";
-     }
 
      if(p == null){
        error+= "<li>P is required.<li>";
