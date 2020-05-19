@@ -192,7 +192,7 @@ public class finalExam extends HttpServlet{
   private void PrintResponseBody (PrintWriter out, String resourcePath){
     out.println("<body onLoad=\"setFocus()\">");
     out.println("<p>");
-    out.println("A simple example that demonstrates how to persist data to a file");
+    out.println("Only include true or false to the paramters and | or & ");
     out.println("</p>");
     out.println("");
     out.println(" <table>");
@@ -242,8 +242,9 @@ public class finalExam extends HttpServlet{
 
   private void printTruthTable(PrintWriter out, int N, int index, int array truthVals) {
    if (index == N) {
-      for (i=0; i<N; i++)
+      for (i=0; i<N; i++) {
          out.println(truthVals[i] + " ");
+       }
       out.println(newline);
    } else {
       for (i=0; i<2; i++) {
