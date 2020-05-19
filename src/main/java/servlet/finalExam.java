@@ -150,7 +150,7 @@ public class finalExam extends HttpServlet {
         // Put the focus in the name field
         out.println("<script>");
         out.println("  function setFocus(){");
-        out.println("    document.finalExamForm.NAME.focus();");
+        out.println("    document.finalExamForm.ENTIRESTRING.focus();");
         out.println("  }");
         out.println("</script>");
         out.println("</head>");
