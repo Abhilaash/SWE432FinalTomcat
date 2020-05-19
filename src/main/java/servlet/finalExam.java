@@ -240,7 +240,7 @@ public class finalExam extends HttpServlet{
      out.println("</html>");
   }
 
-  private void printTruthTable(int N, int index, int array truthVals) {
+  private void printTruthTable(PrintWriter out, int N, int index, int array truthVals) {
    if (index == N) {
       for (i=0; i<N; i++)
          out.println(truthVals[i] + " ");
