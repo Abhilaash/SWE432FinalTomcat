@@ -21,7 +21,7 @@ import javax.servlet.annotation.WebServlet;
 
 @WebServlet(name = "FinalExam", urlPatterns = {"/final"})
 public class finalExam extends HttpServlet{
-  static enum Data {AGE, NAME, SEX};
+  static enum Data {P, OPER, Q};
   static String RESOURCE_FILE = "entries.txt";
   static final String VALUE_SEPARATOR = ";";
 
@@ -44,9 +44,9 @@ public class finalExam extends HttpServlet{
   public void doPost (HttpServletRequest request, HttpServletResponse response)
      throws ServletException, IOException
   {
-     String name = request.getParameter(Data.NAME.name());
-     String age = request.getParameter(Data.AGE.name());
-     String sex = request.getParameter(Data.SEX.name()); //added for exercise
+     String p = request.getParameter(Data.P.name());
+     String oper = request.getParameter(Data.OPER.name());
+     String q = request.getParameter(Data.Q.name()); //added for exercise
 
      String error = "";
      if(name == null){
@@ -54,31 +54,33 @@ public class finalExam extends HttpServlet{
        name = "";
      }
 
-     if(age == null){
-       error+= "<li>Age is required.<li>";
-       age = "";
-     }else{
+     if(p == null){
+       error+= "<li>P is required.<li>";
+       p = "";
+     }else if (q == null){
+       error += "<li>Q is required.<li>";
+       q = "";
           try{
-            Integer ageInteger =new Integer(age);
-            if(ageInteger<1){
-                error+= "<li>Age must be an integer greater than 0.</li>";
-                age = "";
-            }else{
-              if(ageInteger>150){
-                  error+= "<li>Age must be an integer less than 150.</li>";
-                  age = "";
+            boolean pBool = new boolean(p);
+            boolean qBool = new boolean(q);
+            if(pBool != "true" && pBool != "false"){
+                error+= "<li>P must be either true or false.</li>";
+                p = "";
+            } else if(qBool != "true" && pBool != "false"){
+                  error+= "<li>Q must be either true or false.</li>";
+                  q = "";
               }
-            }
           }catch (Exception e) {
-            error+= "<li>Age must be an integer greater than 0.</li>";
-            age = "";
+            error+= "<li>p and q must be either true or false.</li>";
+            p = "";
+            q = "";
           }
      }
 
      //added in for exercise
-     if(sex == null){
-         error += "<li>Sex is required.<li>";
-         sex = "";
+     if(oper == null){
+         error += "<li>Operation is required.<li>";
+         oper = "";
      }
      //~~~~~~
 
@@ -95,7 +97,7 @@ public class finalExam extends HttpServlet{
        PrintTail(out);
      }else{
        PrintHead(out);
-       PrintBody(out, name, age, sex, error);
+       PrintBody(out, p, oper, q, error);
        PrintTail(out);
      }
   }
@@ -153,20 +155,20 @@ public class finalExam extends HttpServlet{
      out.println("");
      out.println(" <table>");
      out.println("  <tr>");
-     out.println("   <td>Name:</td>");
-     out.println("   <td><input type=\"text\" name=\""+Data.NAME.name()
+     out.println("   <td>P:</td>");
+     out.println("   <td><input type=\"text\" name=\""+Data.P.name()
       +"\" value=\""+name+"\" size=30 required></td>");
      out.println("  </tr>");
      out.println("  <tr>");
-     out.println("   <td>Age:</td>");
-     out.println("   <td><input type=\"text\"  name=\""+Data.AGE.name()
+     out.println("   <td>Operation:</td>");
+     out.println("   <td><input type=\"text\"  name=\""+Data.OPER.name()
       +"\" oninput=\"this.value=this.value.replace(/[^0-9]/g,'');\" value=\""
       +age+"\" size=3 required></td>");
      out.println("  </tr>");
 
      out.println("  <tr>"); //added in for exercise
-     out.println("   <td>Sex (gender):</td>");
-     out.println("   <td><input type=\"text\" name=\""+Data.SEX.name()
+     out.println("   <td>Q:</td>");
+     out.println("   <td><input type=\"text\" name=\""+Data.Q.name()
       +"\" value=\""+sex+"\" size=30 required></td>");
      out.println("  </tr>"); //~~~~~
 
@@ -194,9 +196,9 @@ public class finalExam extends HttpServlet{
 
     try {
         out.println("  <tr>");
-        out.println("   <th>Name</th>");
-        out.println("   <th>Age</th>");
-        out.println("   <th>Sex(gender)</th>"); //added in for exercise
+        out.println("   <th>P</th>");
+        out.println("   <th>Oper</th>");
+        out.println("   <th>Q</th>"); //added in for exercise
         out.println("  </tr>");
         File file = new File(resourcePath);
         if(!file.exists()){
