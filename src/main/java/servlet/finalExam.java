@@ -99,7 +99,7 @@ public class finalExam extends HttpServlet{
        entriesPrintWriter.close();
 
        PrintHead(out);
-       PrintResponseBody(out, RESOURCE_FILE);
+       PrintResponseBody(out, entireString, RESOURCE_FILE);
        PrintTail(out);
      }else{
        PrintHead(out);
