@@ -241,6 +241,7 @@ public class finalExam extends HttpServlet{
   }
 
   private void printTruthTable(PrintWriter out, Integer N, Integer index, Integer truthVals[]) {
+    int i = 0;
    if (index == N) {
       for (i=0; i<N; i++) {
          out.println(truthVals[i] + " ");
