@@ -67,10 +67,10 @@ public class finalExam extends HttpServlet{
      }
 
       try{
-        if(p.toLowerCase() == "true" || p.toLowerCase() == "false"){
+        /*if(p.toLowerCase() == "true" || p.toLowerCase() == "false"){
             error+= "<li>P must be either true or false.</li>";
             p = "";
-        } else if(q.toLowerCase() == "true" || q.toLowerCase() != "false"){
+        }*/ else if(q.toLowerCase() == "true" || q.toLowerCase() != "false"){
               error+= "<li>Q must be either true or false.</li>";
               q = "";
           }
@@ -178,8 +178,6 @@ public class finalExam extends HttpServlet{
      out.println("  </tr>"); //~~~~~
 
      out.println(" </table>");
-     Integer[] truthVals = new Integer[2];
-     printTruthTable(out, 2, 0, truthVals);
      out.println(" <br>");
      out.println(" <br>");
      out.println(" <input type=\"submit\" value=\"" + OperationEval
@@ -199,6 +197,9 @@ public class finalExam extends HttpServlet{
     out.println("Only include true or false to the paramters and | or & ");
     out.println("</p>");
     out.println("");
+    String[] allValues = p.split("?");
+    Integer[] truthVals = new Integer[allValues.length];
+    printTruthTable(out, truthVals.length, 0, truthVals);
     out.println(" <table>");
 
     try {
