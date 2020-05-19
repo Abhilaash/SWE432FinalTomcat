@@ -25,6 +25,8 @@ public class finalExam extends HttpServlet{
   static String RESOURCE_FILE = "entries.txt";
   static final String VALUE_SEPARATOR = ";";
 
+  static String OperationEval = "Evaluate";
+
   static String Domain  = "";
   static String Path    = "/";
   static String Servlet = "final";
@@ -171,7 +173,7 @@ public class finalExam extends HttpServlet{
      out.println(" </table>");
      out.println(" <br>");
      out.println(" <br>");
-     out.println(" <input type=\"submit\" value=\""
+     out.println(" <input type=\"submit\" value=\"" + OperationEval
       + "\" name=\"Operation\">");
      out.println(" <input type=\"reset\" value=\"Reset\" name=\"reset\">");
      out.println("</form>");
