@@ -195,15 +195,14 @@ public class finalExam extends HttpServlet{
   /** *****************************************************
    *  Prints the <BODY> of the HTML page
   ********************************************************* */
-  private void PrintResponseBody (PrintWriter out, String entireString, String resourcePath){
+  private void PrintResponseBody (PrintWriter out, String resourcePath){
     out.println("<body onLoad=\"setFocus()\">");
     out.println("<p>");
-    out.println("Only include true or false to the paramters and | or & ");
     out.println("</p>");
     out.println("");
-    String[] allValues = entireString.split("?");
-    Integer[] truthVals = new Integer[allValues.length];
-    printTruthTable(out, truthVals.length, 0, truthVals);
+//    String[] allValues = entireString.split("?");
+//    Integer[] truthVals = new Integer[allValues.length];
+//    printTruthTable(out, truthVals.length, 0, truthVals);
     out.println(" <table>");
 
     try {
