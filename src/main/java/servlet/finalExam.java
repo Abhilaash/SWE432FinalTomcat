@@ -95,11 +95,13 @@ public class finalExam extends HttpServlet{
 
      if (error.length() == 0){
        PrintWriter entriesPrintWriter = new PrintWriter(new FileWriter(RESOURCE_FILE, true), true);
-       entriesPrintWriter.println(p+VALUE_SEPARATOR+oper+VALUE_SEPARATOR+q);
+       entriesPrintWriter.println(p+VALUE_SEPARATOR+oper+VALUE_SEPARATOR+q+VALUE_SEPARATOR+entireString);
        entriesPrintWriter.close();
-
+         String[] allValues = entireString.split("-");
+         Integer[] truthValues = new Integer[allValues.length];
+       printTruthTable(out, allValues.length, 0, truthValues);
        PrintHead(out);
-       PrintResponseBody(out, entireString, RESOURCE_FILE);
+       PrintResponseBody(out, RESOURCE_FILE);
        PrintTail(out);
      }else{
        PrintHead(out);
@@ -200,16 +202,14 @@ public class finalExam extends HttpServlet{
     out.println("<p>");
     out.println("</p>");
     out.println("");
-//    String[] allValues = entireString.split("?");
-//    Integer[] truthVals = new Integer[allValues.length];
-//    printTruthTable(out, truthVals.length, 0, truthVals);
     out.println(" <table>");
 
     try {
         out.println("  <tr>");
         out.println("   <th>P</th>");
-        out.println("   <th>Oper</th>");
+        out.println("   <th>Operation</th>");
         out.println("   <th>Q</th>"); //added in for exercise
+        out.println("   <th>Entire String</th>");
         out.println("  </tr>");
         File file = new File(resourcePath);
         if(!file.exists()){
