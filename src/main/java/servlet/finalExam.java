@@ -24,244 +24,265 @@ import javax.script.ScriptEngine;
 import javax.script.ScriptException;
 
 @WebServlet(name = "FinalExam", urlPatterns = {"/final"})
-public class finalExam extends HttpServlet{
-  static enum Data {P, OPER, Q, ENTIRESTRING};
-  static String RESOURCE_FILE = "entries.txt";
-  static final String VALUE_SEPARATOR = ";";
+public class finalExam extends HttpServlet {
+    static enum Data {P, OPER, Q, ENTIRESTRING}
 
-  static String OperationEval = "Evaluate";
+    ;
+    static String RESOURCE_FILE = "entries.txt";
+    static final String VALUE_SEPARATOR = ";";
 
-  static String Domain  = "";
-  static String Path    = "/";
-  static String Servlet = "final";
+    static String OperationEval = "Evaluate";
+
+    static String Domain = "";
+    static String Path = "/";
+    static String Servlet = "final";
 
 
-  // Other strings.
+    // Other strings.
 
-  /** *****************************************************
-   *  Overrides HttpServlet's doPost().
-   *  Converts the values in the form, performs the operation
-   *  indicated by the submit button, and sends the results
-   *  back to the client.
-  ********************************************************* */
-  @Override
-  public void doPost (HttpServletRequest request, HttpServletResponse response)
-     throws ServletException, IOException
-  {
-     String p = request.getParameter(Data.P.name());
-     String oper = request.getParameter(Data.OPER.name());
-     String q = request.getParameter(Data.Q.name()); //added for exercise
-     String entireString = request.getParameter(Data.ENTIRESTRING.name()); //added for exercise
+    /**
+     * ****************************************************
+     * Overrides HttpServlet's doPost().
+     * Converts the values in the form, performs the operation
+     * indicated by the submit button, and sends the results
+     * back to the client.
+     * ********************************************************
+     */
+    @Override
+    public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        String p = request.getParameter(Data.P.name());
+        String oper = request.getParameter(Data.OPER.name());
+        String q = request.getParameter(Data.Q.name()); //added for exercise
+        String entireString = request.getParameter(Data.ENTIRESTRING.name()); //added for exercise
 
-     String error = "";
-     boolean pBool;
-     boolean qBool;
-     if(p == null){
-       error+= "<li>P is required.<li>";
-       p = "";
-     } else if (oper == null){
-       error += "<li>Operation is required.<li>";
-       q = "";
-     } else if (q == null){
-       error += "<li>Q is required.<li>";
-       q = "";
-     }
-
-      try{
-        if(p.toLowerCase() == "true" || p.toLowerCase() == "false"){
-            error+= "<li>P must be either true or false.</li>";
+        String error = "";
+        boolean pBool;
+        boolean qBool;
+        if (p == null) {
+            error += "<li>P is required.<li>";
             p = "";
-        } else if(q.toLowerCase() == "true" || q.toLowerCase() == "false"){
-              error+= "<li>Q must be either true or false.</li>";
-              q = "";
-          }
-          pBool = Boolean.parseBoolean(p);
-          qBool = Boolean.parseBoolean(q);
-      }catch (Exception e) {
-        error+= "<li>p and q must be either true or false.</li>";
-        p = "";
-        q = "";
-      }
+        } else if (oper == null) {
+            error += "<li>Operation is required.<li>";
+            q = "";
+        } else if (q == null) {
+            error += "<li>Q is required.<li>";
+            q = "";
+        }
 
-     //added in for exercise
-     if(oper == null){
-         error += "<li>Operation is required.<li>";
-         oper = "";
-     }
-     //~~~~~~
+        try {
+            if (p.toLowerCase() == "true" || p.toLowerCase() == "false") {
+                error += "<li>P must be either true or false.</li>";
+                p = "";
+            } else if (q.toLowerCase() == "true" || q.toLowerCase() == "false") {
+                error += "<li>Q must be either true or false.</li>";
+                q = "";
+            }
+            pBool = Boolean.parseBoolean(p);
+            qBool = Boolean.parseBoolean(q);
+        } catch (Exception e) {
+            error += "<li>p and q must be either true or false.</li>";
+            p = "";
+            q = "";
+        }
 
-     response.setContentType("text/html");
-     PrintWriter out = response.getWriter();
+        //added in for exercise
+        if (oper == null) {
+            error += "<li>Operation is required.<li>";
+            oper = "";
+        }
+        //~~~~~~
 
-     if (error.length() == 0){
-       PrintWriter entriesPrintWriter = new PrintWriter(new FileWriter(RESOURCE_FILE, true), true);
-       entriesPrintWriter.println(p+VALUE_SEPARATOR+oper+VALUE_SEPARATOR+q+VALUE_SEPARATOR+entireString);
-       entriesPrintWriter.close();
-         String[] allValues = entireString.split("-");
-         Integer[] truthValues = new Integer[allValues.length / 2 + 1];
-       printTruthTable(out, allValues.length / 2 + 1, 0, truthValues);
-       PrintHead(out);
-       PrintResponseBody(out, RESOURCE_FILE);
-       PrintTail(out);
-     }else{
-       PrintHead(out);
-       PrintBody(out, p, oper, q, entireString, error);
-       PrintTail(out);
-     }
-  }
+        response.setContentType("text/html");
+        PrintWriter out = response.getWriter();
 
-  /** *****************************************************
-   *  Overrides HttpServlet's doGet().
-   *  Prints an HTML page with a blank form.
-  ********************************************************* */
-  @Override
-  public void doGet (HttpServletRequest request, HttpServletResponse response)
-         throws ServletException, IOException{
-     response.setContentType("text/html");
-     PrintWriter out = response.getWriter();
-     PrintHead(out);
-     PrintBody(out, "", "", "", "", "");
-     PrintTail(out);
-  }
+        if (error.length() == 0) {
+            PrintWriter entriesPrintWriter = new PrintWriter(new FileWriter(RESOURCE_FILE, true), true);
+            entriesPrintWriter.println(p + VALUE_SEPARATOR + oper + VALUE_SEPARATOR + q + VALUE_SEPARATOR + entireString);
+            entriesPrintWriter.close();
+            String[] allValues = entireString.split("-");
+            Integer[] truthValues = new Integer[allValues.length / 2 + 1];
+            out.println(" <table>");
+            for(int x = 0; x < allValues.length; x++) {
+                out.println("  <tr>");
+                out.println("   <th>" + allValues[x] + "</th>");
+                out.println("  </tr>");
+            }
+            out.println("</table>");
+            printTruthTable(out, allValues.length / 2 + 1, 0, truthValues);
+            PrintHead(out);
+            PrintResponseBody(out, RESOURCE_FILE);
+            PrintTail(out);
+        } else {
+            PrintHead(out);
+            PrintBody(out, p, oper, q, entireString, error);
+            PrintTail(out);
+        }
+    }
 
-  /** *****************************************************
-   *  Prints the <head> of the HTML page, no <body>.
-  ********************************************************* */
-  private void PrintHead (PrintWriter out){
-     out.println("<html>");
-     out.println("");
-     out.println("<head>");
-     out.println("<title>File Persistence Example</title>");
-     // Put the focus in the name field
-     out.println ("<script>");
-     out.println ("  function setFocus(){");
-     out.println ("    document.finalExamForm.NAME.focus();");
-     out.println ("  }");
-     out.println ("</script>");
-     out.println("</head>");
-     out.println("");
-  }
+    /**
+     * ****************************************************
+     * Overrides HttpServlet's doGet().
+     * Prints an HTML page with a blank form.
+     * ********************************************************
+     */
+    @Override
+    public void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/html");
+        PrintWriter out = response.getWriter();
+        PrintHead(out);
+        PrintBody(out, "", "", "", "", "");
+        PrintTail(out);
+    }
 
-  /** *****************************************************
-   *  Prints the <BODY> of the HTML page
-  ********************************************************* */
-  private void PrintBody (PrintWriter out, String p, String oper, String q, String entireString, String error){
-     out.println("<body onLoad=\"setFocus()\">");
-     out.println("<p>");
-     out.println("A simple example that demonstrates how to persist data to a file");
-     out.println("</p>");
+    /**
+     * ****************************************************
+     * Prints the <head> of the HTML page, no <body>.
+     * ********************************************************
+     */
+    private void PrintHead(PrintWriter out) {
+        out.println("<html>");
+        out.println("");
+        out.println("<head>");
+        out.println("<title>File Persistence Example</title>");
+        // Put the focus in the name field
+        out.println("<script>");
+        out.println("  function setFocus(){");
+        out.println("    document.finalExamForm.NAME.focus();");
+        out.println("  }");
+        out.println("</script>");
+        out.println("</head>");
+        out.println("");
+    }
 
-     if(error != null && error.length() > 0){
-       out.println("<p style=\"color:red;\">Please correct the following and resubmit.</p>");
-       out.println("<ol>");
-       out.println(error);
-       out.println("</ol>");
-     }
+    /**
+     * ****************************************************
+     * Prints the <BODY> of the HTML page
+     * ********************************************************
+     */
+    private void PrintBody(PrintWriter out, String p, String oper, String q, String entireString, String error) {
+        out.println("<body onLoad=\"setFocus()\">");
+        out.println("<p>");
+        out.println("A simple example that demonstrates how to persist data to a file");
+        out.println("</p>");
 
-     out.print  ("<form name=\"finalExamForm\" method=\"post\"");
-     out.println(" action=\""+Domain+Path+Servlet+"\">");
-     out.println("");
-     out.println(" <table>");
-     out.println("  <tr>");
-     out.println("   <td>P:</td>");
-     out.println("   <td><input type=\"text\" name=\""+Data.P.name()
-      +"\" value=\""+p+"\" required></td>");
-     out.println("  </tr>");
-     out.println("  <tr>");
-     out.println("   <td>Operation:</td>");
-     out.println("   <td><input type=\"text\"  name=\""+Data.OPER.name()
-      +"\" oninput=\"this.value=this.value.replace(/[^&|\\|]/g,'');\" value=\""
-      +oper+"\" size=3 required></td>");
-     out.println("  </tr>");
+        if (error != null && error.length() > 0) {
+            out.println("<p style=\"color:red;\">Please correct the following and resubmit.</p>");
+            out.println("<ol>");
+            out.println(error);
+            out.println("</ol>");
+        }
 
-     out.println("  <tr>"); //added in for exercise
-     out.println("   <td>Q:</td>");
-     out.println("   <td><input type=\"text\" name=\""+Data.Q.name()
-      +"\" value=\""+q+"\" required></td>");
-      out.println("  </tr>"); //~~~~~
-      out.println("  <tr>"); //added in for exercise
-      out.println("   <td>Entire String:</td>");
-      out.println("   <td><input type=\"text\" name=\""+Data.ENTIRESTRING.name()
-       +"\" value=\""+entireString+"\" size=10 required></td>");
-     out.println("  </tr>"); //~~~~~
-
-     out.println(" </table>");
-     out.println(" <br>");
-     out.println(" <br>");
-     out.println(" <input type=\"submit\" value=\"" + OperationEval
-      + "\" name=\"Operation\">");
-     out.println(" <input type=\"reset\" value=\"Reset\" name=\"reset\">");
-     out.println("</form>");
-     out.println("");
-     out.println("</body>");
-  }
-
-  /** *****************************************************
-   *  Prints the <BODY> of the HTML page
-  ********************************************************* */
-  private void PrintResponseBody (PrintWriter out, String resourcePath){
-    out.println("<body onLoad=\"setFocus()\">");
-    out.println("<p>");
-    out.println("</p>");
-    out.println("");
-    out.println(" <table>");
-
-    try {
+        out.print("<form name=\"finalExamForm\" method=\"post\"");
+        out.println(" action=\"" + Domain + Path + Servlet + "\">");
+        out.println("");
+        out.println(" <table>");
         out.println("  <tr>");
-        out.println("   <th>P</th>");
-        out.println("   <th>Operation</th>");
-        out.println("   <th>Q</th>"); //added in for exercise
-        out.println("   <th>Entire String</th>");
+        out.println("   <td>P:</td>");
+        out.println("   <td><input type=\"text\" name=\"" + Data.P.name()
+                + "\" value=\"" + p + "\" required></td>");
         out.println("  </tr>");
-        File file = new File(resourcePath);
-        if(!file.exists()){
-          out.println("  <tr>");
-          out.println("   <td>No entries persisted yet.</td>");
-          out.println("  </tr>");
-          return;
-        }
+        out.println("  <tr>");
+        out.println("   <td>Operation:</td>");
+        out.println("   <td><input type=\"text\"  name=\"" + Data.OPER.name()
+                + "\" oninput=\"this.value=this.value.replace(/[^&|\\|]/g,'');\" value=\""
+                + oper + "\" size=3 required></td>");
+        out.println("  </tr>");
 
-        BufferedReader bufferedReader = new BufferedReader(new FileReader(file));
-        String line;
-        while ((line = bufferedReader.readLine()) != null) {
-          String []  entry= line.split(VALUE_SEPARATOR);
-          out.println("  <tr>");
-          for(String value: entry){
-              out.println("   <td>"+value+"</td>");
-          }
-          out.println("  </tr>");
-        }
-        bufferedReader.close();
-      } catch (FileNotFoundException ex) {
+        out.println("  <tr>"); //added in for exercise
+        out.println("   <td>Q:</td>");
+        out.println("   <td><input type=\"text\" name=\"" + Data.Q.name()
+                + "\" value=\"" + q + "\" required></td>");
+        out.println("  </tr>"); //~~~~~
+        out.println("  <tr>"); //added in for exercise
+        out.println("   <td>Entire String:</td>");
+        out.println("   <td><input type=\"text\" name=\"" + Data.ENTIRESTRING.name()
+                + "\" value=\"" + entireString + "\" size=10 required></td>");
+        out.println("  </tr>"); //~~~~~
+
+        out.println(" </table>");
+        out.println(" <br>");
+        out.println(" <br>");
+        out.println(" <input type=\"submit\" value=\"" + OperationEval
+                + "\" name=\"Operation\">");
+        out.println(" <input type=\"reset\" value=\"Reset\" name=\"reset\">");
+        out.println("</form>");
+        out.println("");
+        out.println("</body>");
+    }
+
+    /**
+     * ****************************************************
+     * Prints the <BODY> of the HTML page
+     * ********************************************************
+     */
+    private void PrintResponseBody(PrintWriter out, String resourcePath) {
+        out.println("<body onLoad=\"setFocus()\">");
+        out.println("<p>");
+        out.println("</p>");
+        out.println("");
+        out.println(" <table>");
+
+        try {
+            out.println("  <tr>");
+            out.println("   <th>P</th>");
+            out.println("   <th>Operation</th>");
+            out.println("   <th>Q</th>"); //added in for exercise
+            out.println("   <th>Entire String</th>");
+            out.println("  </tr>");
+            File file = new File(resourcePath);
+            if (!file.exists()) {
+                out.println("  <tr>");
+                out.println("   <td>No entries persisted yet.</td>");
+                out.println("  </tr>");
+                return;
+            }
+
+            BufferedReader bufferedReader = new BufferedReader(new FileReader(file));
+            String line;
+            while ((line = bufferedReader.readLine()) != null) {
+                String[] entry = line.split(VALUE_SEPARATOR);
+                out.println("  <tr>");
+                for (String value : entry) {
+                    out.println("   <td>" + value + "</td>");
+                }
+                out.println("  </tr>");
+            }
+            bufferedReader.close();
+        } catch (FileNotFoundException ex) {
             ex.printStackTrace();
         } catch (IOException ex) {
             ex.printStackTrace();
         }
-     out.println(" </table>");
-     out.println("");
-     out.println("</body>");
-  }
+        out.println(" </table>");
+        out.println("");
+        out.println("</body>");
+    }
 
-  /** *****************************************************
-   *  Prints the bottom of the HTML page.
-  ********************************************************* */
-  private void PrintTail (PrintWriter out){
-     out.println("");
-     out.println("</html>");
-  }
+    /**
+     * ****************************************************
+     * Prints the bottom of the HTML page.
+     * ********************************************************
+     */
+    private void PrintTail(PrintWriter out) {
+        out.println("");
+        out.println("</html>");
+    }
 
-  private void printTruthTable(PrintWriter out, Integer N, Integer index, Integer truthVals[]) {
-    int i = 0;
-   if (index == N) {
-      for (i=0; i<N; i++) {
-         out.println(truthVals[i] + " ");
-       }
-      out.println("<br>");
-   } else {
-      for (i=0; i<2; i++) {
-         truthVals[index] = i;
-         printTruthTable(out, N, index + 1, truthVals);
-      }
-   }
- }
+    private void printTruthTable(PrintWriter out, Integer N, Integer index, Integer truthVals[]) {
+        int i = 0;
+        if (index == N) {
+            out.println("<tr>");
+            for (i = 0; i < N; i++) {
+                out.println("<td> " + truthVals[i] + "</td>");
+            }
+            out.println("</tr>");
+        } else {
+            for (i = 0; i < 2; i++) {
+                truthVals[index] = i;
+                printTruthTable(out, N, index + 1, truthVals);
+            }
+        }
+    }
 }
