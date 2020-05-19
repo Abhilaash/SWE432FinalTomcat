@@ -107,6 +107,7 @@ public class finalExam extends HttpServlet {
             for(int x = 0; x < allValues.length; x += 2) {
                 out.println("   <th>" + allValues[x] + "</th>");
             }
+            out.println("<th> Evaluated </th>");
             out.println("  </tr>");
             printTruthTable(out, allValues.length / 2 + 1, 0, truthValues, allValues);
             out.println("</table>");
@@ -280,7 +281,7 @@ public class finalExam extends HttpServlet {
                 ScriptEngineManager sem = new ScriptEngineManager();
                 ScriptEngine se = sem.getEngineByName("JavaScript");
                 try {
-                    System.out.println(se.eval(allValues.toString()));
+                    out.println("<td> " + se.eval(allValues.toString()) + "</td>");
                 } catch (ScriptException e) {
                     e.printStackTrace();
                 }
