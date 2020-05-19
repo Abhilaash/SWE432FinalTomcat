@@ -107,6 +107,8 @@ public class finalExam extends HttpServlet {
                 }
             }
             for(int x = 0; x < allValues.length; x += 2) {
+                allValues[x] = allValues[x].replace("(","");
+                allValues[x] = allValues[x].replace(")","");
                 out.println("   <th>" + allValues[x] + "</th>");
             }
             out.println("<th> Evaluated </th>");
