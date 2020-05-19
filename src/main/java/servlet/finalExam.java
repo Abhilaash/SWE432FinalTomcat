@@ -171,7 +171,7 @@ public class finalExam extends HttpServlet{
      out.println(" </table>");
      out.println(" <br>");
      out.println(" <br>");
-     out.println(" <input type=\"submit\" value=\"" + OperationAdd
+     out.println(" <input type=\"submit\" value=\""
       + "\" name=\"Operation\">");
      out.println(" <input type=\"reset\" value=\"Reset\" name=\"reset\">");
      out.println("</form>");
