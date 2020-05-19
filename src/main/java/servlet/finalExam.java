@@ -278,7 +278,7 @@ public class finalExam extends HttpServlet {
             for (i = 0; i < N; i++) {
                 out.println("<td> " + truthVals[i] + "</td>");
                 String s = "";
-                for(int x = 0; x < truthVals.length; x += 2) {
+                for(int x = 0; x < allValues.length; x += 2) {
                     allValues[x] = "" + truthVals[x / 2];
                 }
                 for(int x = 0; x < allValues.length; x++) {
