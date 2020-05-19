@@ -178,6 +178,8 @@ public class finalExam extends HttpServlet{
      out.println("  </tr>"); //~~~~~
 
      out.println(" </table>");
+     int[] truthVals = new int[2];
+     printTruthTable(out, 2, 0, truthVals);
      out.println(" <br>");
      out.println(" <br>");
      out.println(" <input type=\"submit\" value=\"" + OperationEval
