@@ -130,7 +130,7 @@ public class finalExam extends HttpServlet{
      // Put the focus in the name field
      out.println ("<script>");
      out.println ("  function setFocus(){");
-     out.println ("    document.persist2file.NAME.focus();");
+     out.println ("    document.finalExamForm.NAME.focus();");
      out.println ("  }");
      out.println ("</script>");
      out.println("</head>");
@@ -153,7 +153,7 @@ public class finalExam extends HttpServlet{
        out.println("</ol>");
      }
 
-     out.print  ("<form name=\"persist2file\" method=\"post\"");
+     out.print  ("<form name=\"finalExamForm\" method=\"post\"");
      out.println(" action=\""+Domain+Path+Servlet+"\">");
      out.println("");
      out.println(" <table>");
