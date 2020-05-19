@@ -108,8 +108,8 @@ public class finalExam extends HttpServlet {
                 out.println("   <th>" + allValues[x] + "</th>");
                 out.println("  </tr>");
             }
-            out.println("</table>");
             printTruthTable(out, allValues.length / 2 + 1, 0, truthValues);
+            out.println("</table>");
             PrintHead(out);
             PrintResponseBody(out, RESOURCE_FILE);
             PrintTail(out);
