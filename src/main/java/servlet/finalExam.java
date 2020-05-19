@@ -59,7 +59,7 @@ public class finalExam extends HttpServlet{
        error+= "<li>P is required.<li>";
        p = "";
      } else if (oper == null){
-       error += "<li>Q is required.<li>";
+       error += "<li>Operation is required.<li>";
        q = "";
      } else if (q == null){
        error += "<li>Q is required.<li>";
@@ -67,11 +67,10 @@ public class finalExam extends HttpServlet{
      }
 
       try{
-        if(!(p.toLowerCase() == "true" || p.toLowerCase() == "false")){
+        if(p.toLowerCase() == "true" || p.toLowerCase() == "false"){
             error+= "<li>P must be either true or false.</li>";
             p = "";
-        } else if(!(q.toLowerCase() == "true" || q.toLowerCase() != "false")){
-
+        } else if(q.toLowerCase() == "true" || q.toLowerCase() != "false"){
               error+= "<li>Q must be either true or false.</li>";
               q = "";
           }
@@ -163,7 +162,7 @@ public class finalExam extends HttpServlet{
      out.println("  <tr>");
      out.println("   <td>P:</td>");
      out.println("   <td><input type=\"text\" name=\""+Data.P.name()
-      +"\" value=\""+p+"\" size=30 required></td>");
+      +"\" value=\""+p+"\" size=10 required></td>");
      out.println("  </tr>");
      out.println("  <tr>");
      out.println("   <td>Operation:</td>");
@@ -175,7 +174,7 @@ public class finalExam extends HttpServlet{
      out.println("  <tr>"); //added in for exercise
      out.println("   <td>Q:</td>");
      out.println("   <td><input type=\"text\" name=\""+Data.Q.name()
-      +"\" value=\""+q+"\" size=30 required></td>");
+      +"\" value=\""+q+"\" required></td>");
      out.println("  </tr>"); //~~~~~
 
      out.println(" </table>");
