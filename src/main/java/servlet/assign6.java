@@ -170,7 +170,7 @@ private void PrintHtml (PrintWriter out)
    out.println("Best pizza on campus");
    out.println("<br>");
    out.println("");
-   out.println("<form method=\"post\" action=\"https://swe432-servlet.herokuapp.com/assign6\">");
+   out.println("<form method=\"post\" action=\"https://swe432finaltomcat.com/assign6\">");
    out.println("<input type=\"radio\" id=\"manhattan\" name=\"bestPizza\" value=\"manhattan\">");
    out.println("<label for=\"manhattan\">Manhattan Pizza</label><br>");
    out.println("<input type=\"radio\" id=\"blaze\" name=\"bestPizza\" value=\"blaze\">");
