@@ -167,7 +167,7 @@ public class finalExam extends HttpServlet {
     private void PrintBody(PrintWriter out, String entireString, String error) {
 //        out.println("<body onLoad=\"setFocus()\">");
         out.println("<p>");
-        out.println("Please surround logical operators with - (like true-|-true)");
+        out.println("Please surround logical operators with - (like true-||-true). Also, the symbols must be used, not the words for evaluation to properly work.");
         out.println("</p>");
 
         if (error != null && error.length() > 0) {
@@ -278,21 +278,22 @@ public class finalExam extends HttpServlet {
             for (i = 0; i < N; i++) {
                 out.println("<td> " + truthVals[i] + "</td>");
             }
+
             String s = "";
             for(int x = 0; x < allValues.length; x += 2) {
                 allValues[x] = "" + truthVals[x / 2];
             }
 
             for(int x = 0; x < allValues.length; x++) {
-                s += allValues[x];
+                s = s + allValues[x];
             }
             ScriptEngineManager sem = new ScriptEngineManager();
             ScriptEngine se = sem.getEngineByName("JavaScript");
 
             try {
-                out.println("<td> " + se.eval(allValues.toString()) + "</td>");
+                out.println("<td> " + se.eval(s) + "</td>");
             } catch (ScriptException e) {
-                out.println("<td> " + s + "</td> ");
+                out.println("<td> Error Evaluating </td> ");
                 e.printStackTrace();
             }
             out.println("</tr>");
