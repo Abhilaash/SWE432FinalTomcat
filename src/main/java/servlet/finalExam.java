@@ -167,7 +167,7 @@ public class finalExam extends HttpServlet {
     private void PrintBody(PrintWriter out, String entireString, String error) {
 //        out.println("<body onLoad=\"setFocus()\">");
         out.println("<p>");
-        out.println("Please surround logical operators with - (like true-||-true). Also, the symbols must be used, not the words for evaluation to properly work.");
+        out.println("Please surround logical operators with - (like a-||-b). Also, the symbols must be used, not the words for evaluation to properly work.");
         out.println("</p>");
 
         if (error != null && error.length() > 0) {
@@ -258,6 +258,7 @@ public class finalExam extends HttpServlet {
         }
         out.println(" </table>");
         out.println("");
+        out.println("<a href=\"https://swe432finaltomcat.herokuapp.com/final\">Return</a>");
         out.println("</body>");
     }
 
