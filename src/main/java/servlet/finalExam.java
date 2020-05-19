@@ -287,12 +287,12 @@ public class finalExam extends HttpServlet {
                 ScriptEngineManager sem = new ScriptEngineManager();
                 ScriptEngine se = sem.getEngineByName("JavaScript");
 
-                try {
-                    out.println("<td> " + se.eval(allValues.toString()) + "</td>");
-                } catch (ScriptException e) {
-                    out.println("<td> " + s + "</td> ");
-                    e.printStackTrace();
-                }
+//                try {
+//                    out.println("<td> " + se.eval(allValues.toString()) + "</td>");
+//                } catch (ScriptException e) {
+//                    out.println("<td> " + s + "</td> ");
+//                    e.printStackTrace();
+//                }
 
             }
             out.println("</tr>");
