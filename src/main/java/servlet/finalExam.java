@@ -101,10 +101,11 @@ public class finalExam extends HttpServlet {
             entriesPrintWriter.println(p + VALUE_SEPARATOR + oper + VALUE_SEPARATOR + q + VALUE_SEPARATOR + entireString);
             entriesPrintWriter.close();
             String[] allValues = entireString.split("-");
+
             Integer[] truthValues = new Integer[allValues.length / 2 + 1];
             out.println(" <table>");
             out.println("  <tr>");
-            for(int x = 0; x < allValues.length; x++) {
+            for(int x = 0; x < allValues.length; x += 2) {
                 out.println("   <th>" + allValues[x] + "</th>");
             }
             out.println("  </tr>");
@@ -164,7 +165,7 @@ public class finalExam extends HttpServlet {
     private void PrintBody(PrintWriter out, String p, String oper, String q, String entireString, String error) {
         out.println("<body onLoad=\"setFocus()\">");
         out.println("<p>");
-        out.println("A simple example that demonstrates how to persist data to a file");
+        out.println("Please surround logical operators with - (like true-|-true");
         out.println("</p>");
 
         if (error != null && error.length() > 0) {
