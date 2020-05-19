@@ -62,7 +62,7 @@ public class finalExam extends HttpServlet{
        error += "<li>Q is required.<li>";
        q = "";
      }
-     
+
       try{
         if(!(p.toLowerCase() == "true" || p.toLowerCase() == "false")){
             error+= "<li>P must be either true or false.</li>";
@@ -240,16 +240,16 @@ public class finalExam extends HttpServlet{
      out.println("</html>");
   }
 
- //  private void printTruthTable(int N, int index, int array truthVals) {
- //   if (index == N) {
- //      for (i=0; i<N; i++)
- //         out.println(truthVals[i] + " ");
- //      out.println(newline);
- //   } else {
- //      for (i=0; i<2; i++) {
- //         truthVals[index] = i;
- //         printTruthTable(N, index + 1, truthVals);
- //      }
- //   }
- // }
+  private void printTruthTable(int N, int index, int array truthVals) {
+   if (index == N) {
+      for (i=0; i<N; i++)
+         out.println(truthVals[i] + " ");
+      out.println(newline);
+   } else {
+      for (i=0; i<2; i++) {
+         truthVals[index] = i;
+         printTruthTable(N, index + 1, truthVals);
+      }
+   }
+ }
 }
