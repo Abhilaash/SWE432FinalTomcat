@@ -25,7 +25,7 @@ import javax.script.ScriptException;
 
 @WebServlet(name = "FinalExam", urlPatterns = {"/final"})
 public class finalExam extends HttpServlet{
-  static enum Data {P, OPER, Q, OPERTWO, R, S, OPERTHREE, T};
+  static enum Data {P, OPER, Q, ENTIRESTRING};
   static String RESOURCE_FILE = "entries.txt";
   static final String VALUE_SEPARATOR = ";";
 
@@ -51,6 +51,7 @@ public class finalExam extends HttpServlet{
      String p = request.getParameter(Data.P.name());
      String oper = request.getParameter(Data.OPER.name());
      String q = request.getParameter(Data.Q.name()); //added for exercise
+     String entireString = request.getParameter(Data.ENTIRESTRING.name()); //added for exercise
 
      String error = "";
      boolean pBool;
@@ -67,10 +68,10 @@ public class finalExam extends HttpServlet{
      }
 
       try{
-        /*if(p.toLowerCase() == "true" || p.toLowerCase() == "false"){
+        if(p.toLowerCase() == "true" || p.toLowerCase() == "false"){
             error+= "<li>P must be either true or false.</li>";
             p = "";
-        } else*/ if(q.toLowerCase() == "true" || q.toLowerCase() == "false"){
+        } else if(q.toLowerCase() == "true" || q.toLowerCase() == "false"){
               error+= "<li>Q must be either true or false.</li>";
               q = "";
           }
@@ -102,7 +103,7 @@ public class finalExam extends HttpServlet{
        PrintTail(out);
      }else{
        PrintHead(out);
-       PrintBody(out, p, oper, q, error);
+       PrintBody(out, p, oper, q, entireString, error);
        PrintTail(out);
      }
   }
@@ -142,7 +143,7 @@ public class finalExam extends HttpServlet{
   /** *****************************************************
    *  Prints the <BODY> of the HTML page
   ********************************************************* */
-  private void PrintBody (PrintWriter out, String p, String oper, String q, String error){
+  private void PrintBody (PrintWriter out, String p, String oper, String q, String entireString, String error){
      out.println("<body onLoad=\"setFocus()\">");
      out.println("<p>");
      out.println("A simple example that demonstrates how to persist data to a file");
@@ -162,7 +163,7 @@ public class finalExam extends HttpServlet{
      out.println("  <tr>");
      out.println("   <td>P:</td>");
      out.println("   <td><input type=\"text\" name=\""+Data.P.name()
-      +"\" value=\""+p+"\" size=10 required></td>");
+      +"\" value=\""+p+"\" required></td>");
      out.println("  </tr>");
      out.println("  <tr>");
      out.println("   <td>Operation:</td>");
@@ -175,6 +176,9 @@ public class finalExam extends HttpServlet{
      out.println("   <td>Q:</td>");
      out.println("   <td><input type=\"text\" name=\""+Data.Q.name()
       +"\" value=\""+q+"\" required></td>");
+
+      out.println("   <td><input type=\"text\" name=\""+Data.ENTIRESTRING.name()
+       +"\" value=\""+entireString+"\" size=10 required></td>");
      out.println("  </tr>"); //~~~~~
 
      out.println(" </table>");
@@ -191,13 +195,13 @@ public class finalExam extends HttpServlet{
   /** *****************************************************
    *  Prints the <BODY> of the HTML page
   ********************************************************* */
-  private void PrintResponseBody (PrintWriter out, String resourcePath){
+  private void PrintResponseBody (PrintWriter out, String entireString, String resourcePath){
     out.println("<body onLoad=\"setFocus()\">");
     out.println("<p>");
     out.println("Only include true or false to the paramters and | or & ");
     out.println("</p>");
     out.println("");
-    String[] allValues = p.split("?");
+    String[] allValues = entireString.split("?");
     Integer[] truthVals = new Integer[allValues.length];
     printTruthTable(out, truthVals.length, 0, truthVals);
     out.println(" <table>");
