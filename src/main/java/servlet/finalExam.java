@@ -53,7 +53,8 @@ public class finalExam extends HttpServlet{
      String q = request.getParameter(Data.Q.name()); //added for exercise
 
      String error = "";
-
+     boolean pBool;
+     boolean qBool;
      if(p == null){
        error+= "<li>P is required.<li>";
        p = "";
@@ -61,15 +62,16 @@ public class finalExam extends HttpServlet{
        error += "<li>Q is required.<li>";
        q = "";
           try{
-            boolean pBool = Boolean.parseBoolean(p);
-            boolean qBool = Boolean.parseBoolean(q);
-            if(pBool != "true" && pBool != "false"){
+            if(!(p.toLowerCase() == "true" || p.toLowerCase() == "false"){
                 error+= "<li>P must be either true or false.</li>";
                 p = "";
-            } else if(qBool != "true" && pBool != "false"){
+            } else if(!(q.toLowerCase == "true" || q.toLowerCase != "false")){
+
                   error+= "<li>Q must be either true or false.</li>";
                   q = "";
               }
+              pBool = Boolean.parseBoolean(p);
+              qBool = Boolean.parseBoolean(q);
           }catch (Exception e) {
             error+= "<li>p and q must be either true or false.</li>";
             p = "";
