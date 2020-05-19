@@ -93,7 +93,7 @@ public class finalExam extends HttpServlet{
 
      if (error.length() == 0){
        PrintWriter entriesPrintWriter = new PrintWriter(new FileWriter(RESOURCE_FILE, true), true);
-       entriesPrintWriter.println(name+VALUE_SEPARATOR+age+VALUE_SEPARATOR+sex);
+       entriesPrintWriter.println(p+VALUE_SEPARATOR+oper+VALUE_SEPARATOR+q);
        entriesPrintWriter.close();
 
        PrintHead(out);
