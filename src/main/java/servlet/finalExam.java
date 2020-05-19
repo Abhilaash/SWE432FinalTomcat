@@ -273,13 +273,20 @@ public class finalExam extends HttpServlet {
             out.println("<tr>");
             for (i = 0; i < N; i++) {
                 out.println("<td> " + truthVals[i] + "</td>");
-                allValues[i * 2] = "" + truthVals[1];
+                String s = "";
+                for(int i = 0; i < truthVals.length; i += 2) {
+                    allValues[i] = "" + truthVals[i / 2];
+                }
+                for(int i = 0; i < allValues.length; i++) {
+                    s += allValues[i];
+                }
                 ScriptEngineManager sem = new ScriptEngineManager();
                 ScriptEngine se = sem.getEngineByName("JavaScript");
+
                 try {
                     out.println("<td> " + se.eval(allValues.toString()) + "</td>");
                 } catch (ScriptException e) {
-                    out.println("<td> " + allValues.toString() + "</td> ");
+                    out.println("<td> " + s + "</td> ");
                     e.printStackTrace();
                 }
 
