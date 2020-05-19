@@ -98,8 +98,8 @@ public class finalExam extends HttpServlet{
        entriesPrintWriter.println(p+VALUE_SEPARATOR+oper+VALUE_SEPARATOR+q+VALUE_SEPARATOR+entireString);
        entriesPrintWriter.close();
          String[] allValues = entireString.split("-");
-         Integer[] truthValues = new Integer[allValues.length];
-       printTruthTable(out, allValues.length, 0, truthValues);
+         Integer[] truthValues = new Integer[allValues.length / 2 + 1];
+       printTruthTable(out, allValues.length / 2 + 1, 0, truthValues);
        PrintHead(out);
        PrintResponseBody(out, RESOURCE_FILE);
        PrintTail(out);
@@ -180,6 +180,7 @@ public class finalExam extends HttpServlet{
       +"\" value=\""+q+"\" required></td>");
       out.println("  </tr>"); //~~~~~
       out.println("  <tr>"); //added in for exercise
+      out.println("   <td>Entire String:</td>");
       out.println("   <td><input type=\"text\" name=\""+Data.ENTIRESTRING.name()
        +"\" value=\""+entireString+"\" size=10 required></td>");
      out.println("  </tr>"); //~~~~~
