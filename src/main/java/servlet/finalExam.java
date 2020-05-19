@@ -98,10 +98,14 @@ public class finalExam extends HttpServlet {
             entriesPrintWriter.println(entireString);
             entriesPrintWriter.close();
             String[] allValues = entireString.split("-");
-
             Integer[] truthValues = new Integer[allValues.length / 2 + 1];
             out.println(" <table>");
             out.println("  <tr>");
+            for(int x = 1; x < allValues.length; x += 2) {
+                if(allValues[x].toLowerCase().equals("xor")) {
+                    allValues[x] = "^";
+                }
+            }
             for(int x = 0; x < allValues.length; x += 2) {
                 out.println("   <th>" + allValues[x] + "</th>");
             }
