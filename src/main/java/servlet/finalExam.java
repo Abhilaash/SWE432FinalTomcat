@@ -59,38 +59,38 @@ public class finalExam extends HttpServlet {
         String error = "";
         boolean pBool;
         boolean qBool;
-        if (p == null) {
-            error += "<li>P is required.<li>";
-            p = "";
-        } else if (oper == null) {
-            error += "<li>Operation is required.<li>";
-            q = "";
-        } else if (q == null) {
-            error += "<li>Q is required.<li>";
-            q = "";
-        }
+//        if (p == null) {
+//            error += "<li>P is required.<li>";
+//            p = "";
+//        } else if (oper == null) {
+//            error += "<li>Operation is required.<li>";
+//            q = "";
+//        } else if (q == null) {
+//            error += "<li>Q is required.<li>";
+//            q = "";
+//        }
 
         try {
-            if (p.toLowerCase() == "true" || p.toLowerCase() == "false") {
-                error += "<li>P must be either true or false.</li>";
-                p = "";
-            } else if (q.toLowerCase() == "true" || q.toLowerCase() == "false") {
-                error += "<li>Q must be either true or false.</li>";
-                q = "";
-            }
-            pBool = Boolean.parseBoolean(p);
-            qBool = Boolean.parseBoolean(q);
+//            if (p.toLowerCase() == "true" || p.toLowerCase() == "false") {
+//                error += "<li>P must be either true or false.</li>";
+//                p = "";
+//            } else if (q.toLowerCase() == "true" || q.toLowerCase() == "false") {
+//                error += "<li>Q must be either true or false.</li>";
+//                q = "";
+//            }
+//            pBool = Boolean.parseBoolean(p);
+//            qBool = Boolean.parseBoolean(q);
         } catch (Exception e) {
             error += "<li>p and q must be either true or false.</li>";
             p = "";
             q = "";
         }
 
-        //added in for exercise
-        if (oper == null) {
-            error += "<li>Operation is required.<li>";
-            oper = "";
-        }
+//        //added in for exercise
+//        if (oper == null) {
+//            error += "<li>Operation is required.<li>";
+//            oper = "";
+//        }
         //~~~~~~
 
         response.setContentType("text/html");
@@ -103,11 +103,11 @@ public class finalExam extends HttpServlet {
             String[] allValues = entireString.split("-");
             Integer[] truthValues = new Integer[allValues.length / 2 + 1];
             out.println(" <table>");
+            out.println("  <tr>");
             for(int x = 0; x < allValues.length; x++) {
-                out.println("  <tr>");
                 out.println("   <th>" + allValues[x] + "</th>");
-                out.println("  </tr>");
             }
+            out.println("  </tr>");
             printTruthTable(out, allValues.length / 2 + 1, 0, truthValues);
             out.println("</table>");
             PrintHead(out);
