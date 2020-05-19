@@ -25,10 +25,8 @@ import javax.script.ScriptException;
 
 @WebServlet(name = "FinalExam", urlPatterns = {"/final"})
 public class finalExam extends HttpServlet {
-    static enum Data {P, OPER, Q, ENTIRESTRING}
-
-    ;
-    static String RESOURCE_FILE = "entries.txt";
+    static enum Data {P, OPER, Q, ENTIRESTRING};
+    static String RESOURCE_FILE = "expressions.txt";
     static final String VALUE_SEPARATOR = ";";
 
     static String OperationEval = "Evaluate";
@@ -148,11 +146,11 @@ public class finalExam extends HttpServlet {
         out.println("<head>");
         out.println("<title>File Persistence Example</title>");
         // Put the focus in the name field
-        out.println("<script>");
-        out.println("  function setFocus(){");
-        out.println("    document.finalExamForm.ENTIRESTRING.focus();");
-        out.println("  }");
-        out.println("</script>");
+//        out.println("<script>");
+//        out.println("  function setFocus(){");
+//        out.println("    document.finalExamForm.entireString.focus();");
+//        out.println("  }");
+//        out.println("</script>");
         out.println("</head>");
         out.println("");
     }
@@ -163,7 +161,7 @@ public class finalExam extends HttpServlet {
      * ********************************************************
      */
     private void PrintBody(PrintWriter out, String entireString, String error) {
-        out.println("<body onLoad=\"setFocus()\">");
+//        out.println("<body onLoad=\"setFocus()\">");
         out.println("<p>");
         out.println("Please surround logical operators with - (like true-|-true)");
         out.println("</p>");
@@ -195,8 +193,6 @@ public class finalExam extends HttpServlet {
 //        out.println("   <td>Q:</td>");
 //        out.println("   <td><input type=\"text\" name=\"" + Data.Q.name()
 //                + "\" value=\"" + q + "\" required></td>");
-        out.println("  </tr>"); //~~~~~
-        out.println("  <tr>");
         out.println("   <td>Entire String:</td>");
         out.println("   <td><input type=\"text\" name=\"" + Data.ENTIRESTRING.name()
                 + "\" value=\"" + entireString + "\" size=10 required></td>");
@@ -219,7 +215,7 @@ public class finalExam extends HttpServlet {
      * ********************************************************
      */
     private void PrintResponseBody(PrintWriter out, String resourcePath) {
-        out.println("<body onLoad=\"setFocus()\">");
+//        out.println("<body onLoad=\"setFocus()\">");
         out.println("<p>");
         out.println("</p>");
         out.println("");
@@ -283,6 +279,7 @@ public class finalExam extends HttpServlet {
                 try {
                     out.println("<td> " + se.eval(allValues.toString()) + "</td>");
                 } catch (ScriptException e) {
+                    out.println("<td> " + e.toString() + "</td> ");
                     e.printStackTrace();
                 }
 
