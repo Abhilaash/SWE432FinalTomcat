@@ -25,7 +25,7 @@ import javax.script.ScriptException;
 
 @WebServlet(name = "FinalExam", urlPatterns = {"/final"})
 public class finalExam extends HttpServlet{
-  static enum Data {P, OPER, Q};
+  static enum Data {P, OPER, Q, OPERTWO, R, S, OPERTHREE, T};
   static String RESOURCE_FILE = "entries.txt";
   static final String VALUE_SEPARATOR = ";";
 
@@ -58,7 +58,10 @@ public class finalExam extends HttpServlet{
      if(p == null){
        error+= "<li>P is required.<li>";
        p = "";
-     }else if (q == null){
+     } else if (oper == null){
+       error += "<li>Q is required.<li>";
+       q = "";
+     } else if (q == null){
        error += "<li>Q is required.<li>";
        q = "";
      }
@@ -246,7 +249,7 @@ public class finalExam extends HttpServlet{
       for (i=0; i<N; i++) {
          out.println(truthVals[i] + " ");
        }
-      out.println(newline);
+      out.println("<br>");
    } else {
       for (i=0; i<2; i++) {
          truthVals[index] = i;
