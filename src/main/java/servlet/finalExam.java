@@ -279,7 +279,7 @@ public class finalExam extends HttpServlet {
                 try {
                     out.println("<td> " + se.eval(allValues.toString()) + "</td>");
                 } catch (ScriptException e) {
-                    out.println("<td> " + e.toString() + "</td> ");
+                    out.println("<td> " + allValues.toString() + "</td> ");
                     e.printStackTrace();
                 }
 
