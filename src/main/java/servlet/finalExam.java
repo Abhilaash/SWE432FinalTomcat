@@ -51,14 +51,14 @@ public class finalExam extends HttpServlet {
     @Override
     public void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        String p = request.getParameter(Data.P.name());
-        String oper = request.getParameter(Data.OPER.name());
-        String q = request.getParameter(Data.Q.name()); //added for exercise
+//        String p = request.getParameter(Data.P.name());
+//        String oper = request.getParameter(Data.OPER.name());
+//        String q = request.getParameter(Data.Q.name()); //added for exercise
         String entireString = request.getParameter(Data.ENTIRESTRING.name()); //added for exercise
 
         String error = "";
-        boolean pBool;
-        boolean qBool;
+//        boolean pBool;
+//        boolean qBool;
 //        if (p == null) {
 //            error += "<li>P is required.<li>";
 //            p = "";
@@ -82,8 +82,7 @@ public class finalExam extends HttpServlet {
 //            qBool = Boolean.parseBoolean(q);
         } catch (Exception e) {
             error += "<li>p and q must be either true or false.</li>";
-            p = "";
-            q = "";
+            entireString = "";
         }
 
 //        //added in for exercise
@@ -98,7 +97,7 @@ public class finalExam extends HttpServlet {
 
         if (error.length() == 0) {
             PrintWriter entriesPrintWriter = new PrintWriter(new FileWriter(RESOURCE_FILE, true), true);
-            entriesPrintWriter.println(p + VALUE_SEPARATOR + oper + VALUE_SEPARATOR + q + VALUE_SEPARATOR + entireString);
+            entriesPrintWriter.println(entireString);
             entriesPrintWriter.close();
             String[] allValues = entireString.split("-");
 
@@ -116,7 +115,7 @@ public class finalExam extends HttpServlet {
             PrintTail(out);
         } else {
             PrintHead(out);
-            PrintBody(out, p, oper, q, entireString, error);
+            PrintBody(out, entireString, error);
             PrintTail(out);
         }
     }
@@ -133,7 +132,7 @@ public class finalExam extends HttpServlet {
         response.setContentType("text/html");
         PrintWriter out = response.getWriter();
         PrintHead(out);
-        PrintBody(out, "", "", "", "", "");
+        PrintBody(out, "", "");
         PrintTail(out);
     }
 
@@ -162,10 +161,10 @@ public class finalExam extends HttpServlet {
      * Prints the <BODY> of the HTML page
      * ********************************************************
      */
-    private void PrintBody(PrintWriter out, String p, String oper, String q, String entireString, String error) {
+    private void PrintBody(PrintWriter out, String entireString, String error) {
         out.println("<body onLoad=\"setFocus()\">");
         out.println("<p>");
-        out.println("Please surround logical operators with - (like true-|-true");
+        out.println("Please surround logical operators with - (like true-|-true)");
         out.println("</p>");
 
         if (error != null && error.length() > 0) {
@@ -180,23 +179,23 @@ public class finalExam extends HttpServlet {
         out.println("");
         out.println(" <table>");
         out.println("  <tr>");
-        out.println("   <td>P:</td>");
-        out.println("   <td><input type=\"text\" name=\"" + Data.P.name()
-                + "\" value=\"" + p + "\" required></td>");
-        out.println("  </tr>");
-        out.println("  <tr>");
-        out.println("   <td>Operation:</td>");
-        out.println("   <td><input type=\"text\"  name=\"" + Data.OPER.name()
-                + "\" oninput=\"this.value=this.value.replace(/[^&|\\|]/g,'');\" value=\""
-                + oper + "\" size=3 required></td>");
-        out.println("  </tr>");
-
-        out.println("  <tr>"); //added in for exercise
-        out.println("   <td>Q:</td>");
-        out.println("   <td><input type=\"text\" name=\"" + Data.Q.name()
-                + "\" value=\"" + q + "\" required></td>");
+//        out.println("   <td>P:</td>");
+//        out.println("   <td><input type=\"text\" name=\"" + Data.P.name()
+//                + "\" value=\"" + p + "\" required></td>");
+//        out.println("  </tr>");
+//        out.println("  <tr>");
+//        out.println("   <td>Operation:</td>");
+//        out.println("   <td><input type=\"text\"  name=\"" + Data.OPER.name()
+//                + "\" oninput=\"this.value=this.value.replace(/[^&|\\|]/g,'');\" value=\""
+//                + oper + "\" size=3 required></td>");
+//        out.println("  </tr>");
+//
+//        out.println("  <tr>"); //added in for exercise
+//        out.println("   <td>Q:</td>");
+//        out.println("   <td><input type=\"text\" name=\"" + Data.Q.name()
+//                + "\" value=\"" + q + "\" required></td>");
         out.println("  </tr>"); //~~~~~
-        out.println("  <tr>"); //added in for exercise
+        out.println("  <tr>");
         out.println("   <td>Entire String:</td>");
         out.println("   <td><input type=\"text\" name=\"" + Data.ENTIRESTRING.name()
                 + "\" value=\"" + entireString + "\" size=10 required></td>");
@@ -227,9 +226,9 @@ public class finalExam extends HttpServlet {
 
         try {
             out.println("  <tr>");
-            out.println("   <th>P</th>");
-            out.println("   <th>Operation</th>");
-            out.println("   <th>Q</th>"); //added in for exercise
+//            out.println("   <th>P</th>");
+//            out.println("   <th>Operation</th>");
+//            out.println("   <th>Q</th>"); //added in for exercise
             out.println("   <th>Entire String</th>");
             out.println("  </tr>");
             File file = new File(resourcePath);
