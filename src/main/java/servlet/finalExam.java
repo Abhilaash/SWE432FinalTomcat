@@ -62,7 +62,7 @@ public class finalExam extends HttpServlet{
        error += "<li>Q is required.<li>";
        q = "";
           try{
-            if(!(p.toLowerCase() == "true" || p.toLowerCase() == "false"){
+            if(!(p.toLowerCase() == "true" || p.toLowerCase() == "false")){
                 error+= "<li>P must be either true or false.</li>";
                 p = "";
             } else if(!(q.toLowerCase == "true" || q.toLowerCase != "false")){
