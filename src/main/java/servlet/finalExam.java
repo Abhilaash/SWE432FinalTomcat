@@ -164,7 +164,7 @@ public class finalExam extends HttpServlet{
      out.println("  <tr>");
      out.println("   <td>Operation:</td>");
      out.println("   <td><input type=\"text\"  name=\""+Data.OPER.name()
-      +"\" oninput=\"this.value=this.value.replace(/[^&|\|]/g,'');\" value=\""
+      +"\" oninput=\"this.value=this.value.replace(/[^&|\\|]/g,'');\" value=\""
       +oper+"\" size=3 required></td>");
      out.println("  </tr>");
 
