@@ -178,7 +178,8 @@ public class finalExam extends HttpServlet{
      out.println("   <td>Q:</td>");
      out.println("   <td><input type=\"text\" name=\""+Data.Q.name()
       +"\" value=\""+q+"\" required></td>");
-
+      out.println("  </tr>"); //~~~~~
+      out.println("  <tr>"); //added in for exercise
       out.println("   <td><input type=\"text\" name=\""+Data.ENTIRESTRING.name()
        +"\" value=\""+entireString+"\" size=10 required></td>");
      out.println("  </tr>"); //~~~~~
