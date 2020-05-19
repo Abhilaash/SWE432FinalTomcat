@@ -70,7 +70,7 @@ public class finalExam extends HttpServlet{
         /*if(p.toLowerCase() == "true" || p.toLowerCase() == "false"){
             error+= "<li>P must be either true or false.</li>";
             p = "";
-        }*/ else if(q.toLowerCase() == "true" || q.toLowerCase() != "false"){
+        }*/ else if(q.toLowerCase() == "true" || q.toLowerCase() == "false"){
               error+= "<li>Q must be either true or false.</li>";
               q = "";
           }
