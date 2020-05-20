@@ -25,7 +25,7 @@ import javax.script.ScriptException;
 
 @WebServlet(name = "FinalExam", urlPatterns = {"/final"})
 public class finalExam extends HttpServlet {
-    static enum Data {P, OPER, Q, ENTIRESTRING};
+    static enum Data {P, OPER, Q, EVALUATIONSTRING};
     static String RESOURCE_FILE = "expressions.txt";
     static final String VALUE_SEPARATOR = ";";
 
@@ -52,7 +52,7 @@ public class finalExam extends HttpServlet {
 //        String p = request.getParameter(Data.P.name());
 //        String oper = request.getParameter(Data.OPER.name());
 //        String q = request.getParameter(Data.Q.name()); //added for exercise
-        String entireString = request.getParameter(Data.ENTIRESTRING.name()); //added for exercise
+        String evaluationString = request.getParameter(Data.EVALUATIONSTRING.name()); //added for exercise
 
         String error = "";
 //        boolean pBool;
@@ -80,7 +80,7 @@ public class finalExam extends HttpServlet {
 //            qBool = Boolean.parseBoolean(q);
         } catch (Exception e) {
             error += "<li>p and q must be either true or false.</li>";
-            entireString = "";
+            evaluationString = "";
         }
 
 //        //added in for exercise
@@ -95,9 +95,9 @@ public class finalExam extends HttpServlet {
 
         if (error.length() == 0) {
             PrintWriter entriesPrintWriter = new PrintWriter(new FileWriter(RESOURCE_FILE, true), true);
-            entriesPrintWriter.println(entireString);
+            entriesPrintWriter.println(evaluationString);
             entriesPrintWriter.close();
-            String[] allValues = entireString.split("-");
+            String[] allValues = evaluationString.split("-");
             Integer[] truthValues = new Integer[allValues.length / 2 + 1];
             out.println(" <table>");
             out.println("  <tr>");
@@ -120,7 +120,7 @@ public class finalExam extends HttpServlet {
             PrintTail(out);
         } else {
             PrintHead(out);
-            PrintBody(out, entireString, error);
+            PrintBody(out, evaluationString, error);
             PrintTail(out);
         }
     }
@@ -166,7 +166,7 @@ public class finalExam extends HttpServlet {
      * Prints the <BODY> of the HTML page
      * ********************************************************
      */
-    private void PrintBody(PrintWriter out, String entireString, String error) {
+    private void PrintBody(PrintWriter out, String evaluationString, String error) {
 //        out.println("<body onLoad=\"setFocus()\">");
         out.println("<p>");
         out.println("Please surround logical operators with - (like a-||-b). Also, the symbols must be used, not the words for evaluation to properly work. It works with xor, ^ (xor), &&, ||, &, |, (, ).");
@@ -199,9 +199,9 @@ public class finalExam extends HttpServlet {
 //        out.println("   <td>Q:</td>");
 //        out.println("   <td><input type=\"text\" name=\"" + Data.Q.name()
 //                + "\" value=\"" + q + "\" required></td>");
-        out.println("   <td>Entire String:</td>");
-        out.println("   <td><input type=\"text\" name=\"" + Data.ENTIRESTRING.name()
-                + "\" value=\"" + entireString + "\" size=10 required></td>");
+        out.println("   <td>Evaluation String:</td>");
+        out.println("   <td><input type=\"text\" name=\"" + Data.EVALUATIONSTRING.name()
+                + "\" value=\"" + evaluationString + "\" size=10 required></td>");
         out.println("  </tr>"); //~~~~~
 
         out.println(" </table>");
