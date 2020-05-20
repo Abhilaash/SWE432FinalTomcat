@@ -169,7 +169,7 @@ public class finalExam extends HttpServlet {
     private void PrintBody(PrintWriter out, String entireString, String error) {
 //        out.println("<body onLoad=\"setFocus()\">");
         out.println("<p>");
-        out.println("Please surround logical operators with - (like a-||-b). Also, the symbols must be used, not the words for evaluation to properly work. It works with xor (^), &&, ||");
+        out.println("Please surround logical operators with - (like a-||-b). Also, the symbols must be used, not the words for evaluation to properly work. It works with xor, ^ (xor), &&, ||, &, |, (, ).");
         out.println("</p>");
 
         if (error != null && error.length() > 0) {
